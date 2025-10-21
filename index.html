@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manhã dos Campeões - Futuro Corp</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variáveis de Cores da Futuro Corp */
+        :root {
+            --f-dark-blue: #19253f;
+            --f-medium-blue: #244676;
+            --f-dark-blue-alt: #18355d;
+            --f-accent-orange: #e4702b;
+            --f-text: #FFFFFF;
+            --f-text-light: #DDDDDD;
+            --f-border-radius: 8px;
+        }
+
+        /* Estilos Globais */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--f-dark-blue);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container da Apresentação */
+        .presentation-container {
+            width: 100%;
+            max-width: 1280px; /* Largura padrão de apresentações widescreen */
+            aspect-ratio: 16 / 9; /* Proporção widescreen */
+            background-color: var(--f-dark-blue-alt);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border-radius: var(--f-border-radius);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Slides */
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 5%; /* Padding interno para o conteúdo do slide */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--f-text-light);
+            background-color: var(--f-dark-blue-alt);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-in-out;
+            box-sizing: border-box; /* Garante que o padding não aumente o tamanho */
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Conteúdo do Slide */
+        .slide h1 {
+            color: var(--f-accent-orange);
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .slide h2 {
+            color: var(--f-text);
+            font-size: 2.2em;
+            font-weight: 500;
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        .slide h3 {
+            color: var(--f-accent-orange);
+            font-size: 2.5em;
+            font-weight: 500;
+            margin-bottom: 0.8em;
+            line-height: 1.2;
+            border-bottom: 3px solid var(--f-accent-orange);
+            padding-bottom: 0.2em;
+            display: inline-block;
+        }
+
+        .slide p {
+            font-size: 1.4em;
+            margin-bottom: 1em;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .slide strong {
+            color: var(--f-accent-orange);
+            font-weight: 700;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto;
+            max-width: 70%;
+            text-align: left;
+            font-size: 1.3em;
+        }
+
+        .slide ul li {
+            position: relative;
+            padding-left: 1.8em;
+            margin-bottom: 0.8em;
+            color: var(--f-text);
+        }
+
+        .slide ul li::before {
+            content: '»';
+            position: absolute;
+            left: 0;
+            color: var(--f-accent-orange);
+            font-weight: bold;
+            font-size: 1.2em;
+            top: -0.1em;
+        }
+
+        /* Estilos específicos para o slide de capa */
+        #slide0 h2 {
+            font-size: 2.5em;
+        }
+        #slide0 p {
+            font-size: 1.5em;
+            color: var(--f-text);
+            margin-top: 2em;
+        }
+
+        /* Estilos para os botões de navegação */
+        .navigation-buttons {
+            position: absolute;
+            bottom: 3%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-button {
+            background-color: var(--f-accent-orange);
+            color: var(--f-text);
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.2em;
+            font-weight: 500;
+            border-radius: var(--f-border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background-color: #d16122; /* Um pouco mais escuro que o laranja */
+            transform: translateY(-2px);
+        }
+
+        .nav-button:disabled {
+            background-color: var(--f-medium-blue);
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        /* Estilo para títulos de slides de conteúdo */
+        .content-slide-title {
+            color: var(--f-accent-orange);
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 0.8em;
+            border-bottom: 4px solid var(--f-medium-blue);
+            padding-bottom: 0.2em;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        /* Ajustes para conteúdo que não é lista */
+        .slide .text-content {
+            max-width: 85%;
+            margin: 0 auto;
+            font-size: 1.5em;
+        }
+        .slide .text-content p {
+            margin-bottom: 1.5em;
+        }
+        
+        /* Ajustes para telas menores (mobile) */
+        @media (max-width: 768px) {
+            .slide h1 { font-size: 2.5em; }
+            .slide h2 { font-size: 1.8em; }
+            .slide h3, .content-slide-title { font-size: 2em; }
+            .slide p, .slide .text-content { font-size: 1.1em; max-width: 95%; }
+            .slide ul { font-size: 1.1em; max-width: 85%; }
+            .nav-button { font-size: 1em; padding: 12px 24px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        
+<div class="slide active" id="slide0">
+            <h1>Manhã dos Campeões</h1>
+            <h2>IA, Automação e Dados: O Futuro da Produtividade</h2>
+            <p style="font-size:1.8em; color:var(--f-text-light); margin-top: 3em;">Treinamento (9:30 - 10:30)</p>
+            <p style="font-size:1.5em; color:var(--f-text-light);">Futuro Corp</p>
+        </div>
+
+        
+<div class="slide" id="slide1">
+            <h3 class="content-slide-title">Nossas 3 Mensagens Principais</h3>
+            <ul>
+                <li><strong>IA no Dia a Dia:</strong> A importância de usar Agentes (Gems/GPTs) para otimizar tarefas e fazer o que antes não sabíamos.</li>
+                <li><strong>Automação Acessível:</strong> Como criar fluxos para ganhar agilidade e produtividade sem trabalhar mais.</li>
+                <li><strong>Dados são o Combustível:</strong> A lógica por trás das automações e agentes depende de dados bem estruturados.</li>
+            </ul>
+        </div>
+
+        
+<div class="slide" id="slide2">
+            <h3 class="content-slide-title">Cap. 1: O Poder dos Agentes de IA</h3>
+            <div class="text-content">
+                <p>A Futuro Corp já disponibiliza o <strong>ChatGPT pago</strong>. Vamos usá-lo para otimizar processos e executar tarefas.</p>
+                <p>O objetivo é criar **"Agentes"** customizados (GPTs/Gems) para cada departamento, que trabalhem para você.</p>
+            </div>
+        </div>
+
+        
+<div class="slide" id="slide3">
+            <h3 class="content-slide-title">Cap. 1: A Chave - Como Montar Bons Prompts</h3>
+            <p>Para um agente funcionar, precisamos alimentá-lo com dados e contexto. O **"Documento Base"** de cada departamento deve responder:</p>
+            <ul>
+                <li>O que o departamento faz?</li>
+                <li>Quais são os trabalhos de rotina?</li>
+                <li>Como as análises são feitas hoje?</li>
+                <li>Quais perguntas o agente deve responder? (Ex: As 10 perguntas da Olívia)</li>
+                <li>Como o agente deve analisar as demandas?</li>
+            </ul>
+        </div>
+
+        
+<div class="slide" id="slide4">
+            <h3 class="content-slide-title">Cap. 2: Automação ao Alcance de Todos</h3>
+            <div class="text-content">
+                <p>Criar fluxos de automação está cada vez mais acessível. Não é mais restrito a desenvolvedores.</p>
+                <p>O desafio: **Olhar para suas rotinas e pensar: "Como eu poderia automatizar isso?"**</p>
+                <p>O objetivo: Agilidade e produtividade <strong>sem precisar trabalhar mais horas</strong>.</p>
+            </div>
+        </div>
+
+        
+<div class="slide" id="slide5">
+            <h3 class="content-slide-title">Cap. 2: Ferramentas da Futuro (Demonstrações)</h3>
+            <ul>
+                <li><strong>Typebot:</strong> Substituindo formulários estáticos por conversas inteligentes que capturam dados de forma estruturada.</li>
+                <li><strong>Noco (NocoDB):</strong> Gerenciando nossos dados de forma segura, prática e pronta para automação (integrado com N8N).</li>
+            </ul>
+        </div>
+
+        
+<div class="slide" id="slide6">
+            <h3 class="content-slide-title">Cap. 3: A Importância dos Dados na Nossa Estrutura</h3>
+            <div class="text-content">
+                <p>Os **dados são fundamentais** para o sucesso dos agentes de IA e das automações.</p>
+                <p>**"Tudo aquilo que você consegue criar uma lógica, é possível automatizar."**</p>
+                <p>Os dados nos permitem encontrar essa lógica, determinar o fluxo dos processos e tomar decisões com clareza.</p>
+            </div>
+        </div>
+
+        
+<div class="slide" id="slide7">
+            <h3 class="content-slide-title">Cap. 3: Nossa Estrutura de Inovação</h3>
+            <ul>
+                <li><strong>"Casa de Dados" (Oráculo):</strong> Centralizar informações para que agentes e automações "bebam" da fonte correta.</li>
+                <li><strong>NocoDB > Sheets:</strong> Tão fácil quanto o Google Sheets, mas com segurança, estrutura e automação de banco de dados.</li>
+                <li><strong>Typebot > Forms:</strong> Dados já entram na estrutura de forma limpa e organizada.</li>
+                <li><strong>Ação:</strong> O "Documento Base" é o primeiro passo para estruturar os dados que alimentarão nossos agentes e automações.</li>
+            </ul>
+        </div>
+
+        
+<div class="slide" id="slide8">
+            <h1>Obrigado!</h1>
+            <p style="font-size:1.8em; color:var(--f-text-light); margin-top: 3em;">Futuro Corp</p>
+            <p style="font-size:1.2em; color:#AAA;">&copy; 2025 Todos os direitos reservados.</p>
+        </div>
+
+        
+<div class="navigation-buttons">
+            <button class="nav-button" id="prevBtn" disabled>Anterior</button>
+            <button class="nav-button" id="nextBtn">Próximo</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            updateNavigationButtons();
+        }
+
+        function updateNavigationButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Inicializa a apresentação
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
